@@ -1,0 +1,214 @@
+:root {
+  --bg: #000000;
+  --text: #f0eee9;
+  --muted: rgba(240, 238, 233, 0.44);
+  --border: rgba(240, 238, 233, 0.16);
+  --border-hover: rgba(240, 238, 233, 0.42);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+#bouquet-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  display: block;
+  background: #000000;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  cursor: grab;
+}
+
+#bouquet-canvas:active {
+  cursor: grabbing;
+}
+
+.hud-top {
+  position: fixed;
+  top: 20px;
+  left: 24px;
+  right: 24px;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  pointer-events: none;
+}
+
+.specimen-block {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-width: 74%;
+}
+
+.brand-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.logo-mark {
+  color: var(--text);
+  flex-shrink: 0;
+}
+
+.brand-title {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: var(--text);
+}
+
+.eyebrow {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
+.site-desc {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--muted);
+  max-width: 48ch;
+}
+
+.specimen {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: clamp(13px, 1.8vw, 15px);
+  letter-spacing: 0.02em;
+  color: var(--text);
+  opacity: 0.9;
+}
+
+.seed {
+  pointer-events: auto;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  padding: 2px 0;
+  transition: color 140ms ease;
+}
+
+.seed:hover {
+  color: var(--text);
+}
+
+.hud-bottom {
+  position: fixed;
+  bottom: 20px;
+  left: 24px;
+  right: 24px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.palettes,
+.actions {
+  pointer-events: auto;
+}
+
+.palettes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.pill {
+  background: rgba(0, 0, 0, 0.78);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 5px 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
+}
+
+.pill:hover {
+  color: var(--text);
+  border-color: var(--border-hover);
+}
+
+.pill.active {
+  color: #000000;
+  background: var(--text);
+  border-color: var(--text);
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-primary {
+  background: var(--text);
+  color: #000000;
+  border: 1px solid var(--text);
+  border-radius: 2px;
+  padding: 11px 22px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: opacity 120ms ease, transform 80ms ease;
+}
+
+.btn-primary:hover {
+  opacity: 0.88;
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-secondary {
+  background: rgba(0, 0, 0, 0.82);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 11px 14px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: color 140ms ease, border-color 140ms ease;
+}
+
+.btn-secondary:hover,
+.btn-secondary.active-toggle {
+  color: var(--text);
+  border-color: var(--border-hover);
+}
