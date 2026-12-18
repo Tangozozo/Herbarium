@@ -9,7 +9,7 @@
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-0-10b981?style=flat-square)](#project-structure)
 [![Species](https://img.shields.io/badge/Botanical_Species-48-18181b?style=flat-square)](#key-features)
 
-[Live Demo](https://tangozozo.github.io/Herbarium/) · [Features](#key-features) · [Architecture](#rendering-pipeline) · [Controls](#controls--shortcuts) · [Quick Start](#quick-start)
+**🇬🇧 English** · [🇫🇷 Français](README.fr.md) · [Live Demo](https://tangozozo.github.io/Herbarium/) · [Features](#key-features) · [Architecture](#rendering-pipeline) · [Controls](#controls--shortcuts) · [Quick Start](#quick-start)
 
 <br />
 
